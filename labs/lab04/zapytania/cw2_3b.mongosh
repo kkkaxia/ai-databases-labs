@@ -1,0 +1,10 @@
+// Ćwiczenie 2, zadanie 3 – średnia masa ciała według gatunku i roku
+db.penguins.aggregate([
+  {$group: {_id: {species: "$species", year: "$year"},
+            avg_mass: {$avg: "$body_mass_g"},
+            count: {$sum: 1}}},
+  {$project: {_id: 0, species: "$_id.species", year: "$_id.year",
+              avg_mass: {$round: ["$avg_mass", 2]},
+              count: "$count"}},
+  {$sort: {species: 1, year: 1}}
+])

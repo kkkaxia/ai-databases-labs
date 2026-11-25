@@ -1,0 +1,7 @@
+// Ćwiczenie 1, zadanie 4 – dokumenty z brakującą wartością pola sex
+db.penguins.find(
+  {sex: null},
+  {species: 1, island: 1, sex: 1, _id: 0}
+)
+// liczba takich dokumentów
+db.penguins.countDocuments({sex: null})

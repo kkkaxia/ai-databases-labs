@@ -1,0 +1,11 @@
+// Ćwiczenie 2, zadanie 2 – długość płetwy dla par gatunek–płeć, bez braków płci
+db.penguins.aggregate([
+  {$match: {sex: {$ne: null}}},
+  {$group: {_id: {species: "$species", sex: "$sex"},
+            avg: {$avg: "$flipper_length_mm"},
+            min: {$min: "$flipper_length_mm"},
+            max: {$max: "$flipper_length_mm"}}},
+  {$project: {_id: 0, species: "$_id.species", sex: "$_id.sex",
+              avg: {$round: ["$avg", 2]}, min: "$min", max: "$max"}},
+  {$sort: {species: 1, sex: 1}}
+])

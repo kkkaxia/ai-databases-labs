@@ -1,0 +1,9 @@
+// Ćwiczenie 1, zadanie 1 – pingwiny Chinstrap z wyspy Dream o masie powyżej 3500 g
+db.penguins.find(
+  {species: "Chinstrap", island: "Dream", body_mass_g: {$gt: 3500}},
+  {species: 1, island: 1, body_mass_g: 1, _id: 0}
+)
+// liczba takich pingwinów
+db.penguins.countDocuments(
+  {species: "Chinstrap", island: "Dream", body_mass_g: {$gt: 3500}}
+)

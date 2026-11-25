@@ -1,0 +1,5 @@
+// Ćwiczenie 1, zadanie 2 – 10 pingwinów o najdłuższym dziobie (malejąco)
+db.penguins.find(
+  {},
+  {species: 1, island: 1, bill_length_mm: 1, _id: 0}
+).sort({bill_length_mm: -1}).limit(10)
