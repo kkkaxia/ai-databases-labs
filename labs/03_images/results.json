@@ -1,0 +1,74 @@
+{
+  "photos": 7,
+  "similarity_to_the_portrait": {
+    "blurred": 0.9937,
+    "plain grey": 0.8193,
+    "a cat": 0.8026,
+    "mirrored": 0.6981
+  },
+  "mean_similarity_after_a_change": {
+    "noise": {
+      "pixel cosine": 0.962,
+      "centred cosine": 0.889,
+      "colour overlap": 0.4876
+    },
+    "median 5x5": {
+      "pixel cosine": 0.978,
+      "centred cosine": 0.9538,
+      "colour overlap": 0.9464
+    },
+    "blur 7x7": {
+      "pixel cosine": 0.9831,
+      "centred cosine": 0.9648,
+      "colour overlap": 0.9288
+    },
+    "CLAHE": {
+      "pixel cosine": 0.9888,
+      "centred cosine": 0.9597,
+      "colour overlap": 0.756
+    },
+    "brighter by 40": {
+      "pixel cosine": 0.9725,
+      "centred cosine": 0.9983,
+      "colour overlap": 0.3058
+    },
+    "Otsu": {
+      "pixel cosine": 0.8107,
+      "centred cosine": 0.7001,
+      "colour overlap": 0.2155
+    },
+    "shifted by 30 px": {
+      "pixel cosine": 0.8041,
+      "centred cosine": 0.4008,
+      "colour overlap": 1.0
+    },
+    "turned by 25 degrees": {
+      "pixel cosine": 0.8258,
+      "centred cosine": 0.4635,
+      "colour overlap": 0.9413
+    },
+    "mirrored": {
+      "pixel cosine": 0.8202,
+      "centred cosine": 0.4312,
+      "colour overlap": 1.0
+    }
+  },
+  "searches": {
+    "in place": 42,
+    "moved": 21
+  },
+  "own_original_found": {
+    "pixel cosine": {
+      "in place": 41,
+      "moved": 15
+    },
+    "centred cosine": {
+      "in place": 42,
+      "moved": 16
+    },
+    "colour overlap": {
+      "in place": 34,
+      "moved": 21
+    }
+  }
+}

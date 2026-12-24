@@ -1,0 +1,40 @@
+{
+  "errors_in_the_original_table": 0,
+  "planted": {
+    "species in lower case": 60,
+    "species missing": 60,
+    "island misspelt": 60,
+    "bill length and depth swapped": 60,
+    "flipper in centimetres": 60,
+    "mass in kilograms": 60,
+    "mass below zero": 60,
+    "sex not male or female": 60,
+    "year 2070": 60,
+    "one measurement lost": 60,
+    "row repeated": 60,
+    "mass 500 g too high": 60
+  },
+  "found": {
+    "species in lower case": 60,
+    "species missing": 60,
+    "island misspelt": 60,
+    "bill length and depth swapped": 60,
+    "flipper in centimetres": 60,
+    "mass in kilograms": 60,
+    "mass below zero": 60,
+    "sex not male or female": 60,
+    "year 2070": 60,
+    "one measurement lost": 60,
+    "row repeated": 60,
+    "mass 500 g too high": 0
+  },
+  "correct_rows_reported": 0,
+  "titanic": {
+    "people": 891,
+    "removed_as_repeated": 111,
+    "removed_with_unknown_age": 73,
+    "survived_all": 0.3838,
+    "survived_after_removal": 0.4128,
+    "repeated_again_after_filling_gaps": 5
+  }
+}

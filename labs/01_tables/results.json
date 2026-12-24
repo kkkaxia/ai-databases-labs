@@ -1,0 +1,28 @@
+{
+  "penguins": 344,
+  "measured": 342,
+  "correct_answers": {
+    "pandas": 12,
+    "polars": 12
+  },
+  "missing_values": {
+    "pandas": {
+      "not_male": 176,
+      "longest": 59.6,
+      "sex_groups": 2,
+      "mean_mass": 4201.7544
+    },
+    "polars": {
+      "not_male": 165,
+      "longest": null,
+      "sex_groups": 3,
+      "mean_mass": 4201.7544
+    }
+  },
+  "bill_length_and_depth": {
+    "all": -0.2351,
+    "Adelie": 0.3915,
+    "Chinstrap": 0.6535,
+    "Gentoo": 0.6434
+  }
+}
