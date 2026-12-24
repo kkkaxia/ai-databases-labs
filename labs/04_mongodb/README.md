@@ -24,8 +24,8 @@ those of another.
 - "Lighter than 3000 g" finds 9 penguins as a filter and 11 as an expression in `$expr`. In an expression null is less than any number,
   so the two penguins that were never weighed are counted as light.
 - The import command `mongoimport` came from the assignment, so it is not in the history of this repository. It gives every document a new
-  key, and running it again would double the collection. Now the row number is the key, and after
-  two imports there are still 344 documents.
+  key, and running it again would double the collection. Now the row number is the key, and after two imports there are still 344
+  documents.
 
 All twelve answers agree with plain Python.
 

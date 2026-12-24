@@ -44,11 +44,11 @@ to 11 pingwinów, których płci nie zapisano.
 <img src="comparison/figure.png" alt="Tabela czterech wyrażeń w czterech narzędziach: liczenie, sortowanie, grupowanie i średnia przy brakach danych" width="100%">
 
 Żadne narzędzie nie ostrzega o różnicy. Dla pandas i MongoDB brak wartości to coś innego niż „male”, a polars i Neo4j uznają wynik takiego
-porównania za nieznany i pomijają wiersz. W pandas liczy się nawet typ kolumny: to samo wyrażenie daje 176 dla `str`, `object`
-i `category`, a 165 dla typu `string`, który dopuszcza braki i powstaje też po `read_csv(dtype_backend="numpy_nullable")`. Po sortowaniu od najdłuższego dzioba w polars i Neo4j pierwszy jest pingwin, którego nikt nie
-zmierzył. Grupowanie według płci daje w pandas dwie grupy, a w pozostałych narzędziach trzy. We wszystkich czterech zgadza się tylko średnia.
-Dlatego każde z dwunastu pytań w [`questions.py`](src/aidb/questions.py) określa, co zrobić z brakami. Szczegóły są
-w [porównaniu](comparison/README.md).
+porównania za nieznany i pomijają wiersz. W pandas liczy się nawet typ kolumny: to samo wyrażenie daje 176 dla `str`, `object` i `category`,
+a 165 dla typu `string`, który dopuszcza braki i powstaje też po `read_csv(dtype_backend="numpy_nullable")`. Po sortowaniu od najdłuższego
+dzioba w polars i Neo4j pierwszy jest pingwin, którego nikt nie zmierzył. Grupowanie według płci daje w pandas dwie grupy, a w pozostałych
+narzędziach trzy. We wszystkich czterech zgadza się tylko średnia. Dlatego każde z dwunastu pytań w [`questions.py`](src/aidb/questions.py)
+określa, co zrobić z brakami. Szczegóły są w [porównaniu](comparison/README.md).
 
 ## Błędy znalezione przy przepisywaniu
 
