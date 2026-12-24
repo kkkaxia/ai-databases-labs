@@ -16,7 +16,8 @@ Loading a table, filtering, grouping and correlation. The first version used the
 - The heat map in the first version had one number for all species, -0.24. It suggests that longer bills are shallower. Within every
   species it is the other way round, and only the long, shallow bills of Gentoos turn the total negative.
 - pandas and polars answer all [twelve questions](../../src/aidb/questions.py) the same as plain Python.
-- Without a word about missing values they differ: 176 penguins are "not male" in pandas and 165 in polars. More on this in the
+- Without a word about missing values they differ: 176 penguins are "not male" in pandas and 165 in polars. This holds for
+  the pandas types `str`, `object` and `category`. With the nullable `string` type pandas also gives 165. More on this in the
   [comparison](../../comparison/README.md).
 
 ## Code

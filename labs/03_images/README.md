@@ -24,6 +24,8 @@ Cosine similarity of two pictures written as long vectors of pixels, mean over s
   light blur or a small change of brightness hardly at all. This is confirmed.
 - What it missed: 0.82 is not a high value. A plain grey square scores as much against the portrait, because all pixel values are
   positive. A cat gets 0.80 and the mirrored portrait only 0.70.
+- The portrait is not typical. For 3 of the 7 photos (portrait, galaxies, tissue) some other photo is closer than the mirror image. For the
+  other four (cat, coffee, rocket, retina) the mirror image is closer.
 
 ## Finding the original
 

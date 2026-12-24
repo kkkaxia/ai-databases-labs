@@ -20,7 +20,8 @@ there. Without `DISTINCT` all of them would come back.
 
 ## Things to watch
 
-- The first version created penguins with `CREATE`, so a second import would double them. Now the row number is a unique key. After two imports there are 350 nodes (344 penguins, 3 species, 3 islands) and 688 relations.
+- The import script came from the assignment, so it is not in the history of this repository. It created penguins with `CREATE`, and a
+  second import would double them. Now the row number is a unique key. After two imports there are 350 nodes (344 penguins, 3 species, 3 islands) and 688 relations.
 - Sorting from the longest bill, Neo4j puts missing values first. The query needs `IS NOT NULL`, which the first version already had.
 
 All twelve answers agree with plain Python.

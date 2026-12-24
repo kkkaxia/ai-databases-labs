@@ -56,7 +56,9 @@ def validation(fig: plt.Figure) -> None:
     for x, share in enumerate(shares):
         ax.text(x, share + 1, f"{share:.1f}%", ha="center", fontsize=32, fontweight="semibold")
     left_over = people["people"] - people["removed_as_repeated"]
-    ax.set_xticks([0, 1], [f"{people['people']} people", f"{left_over} after cleaning"], color=kz.INK, fontsize=17)
+    ax.set_xticks(
+        [0, 1], [f"{people['people']} people", f"{left_over} after drop_duplicates"], color=kz.INK, fontsize=17
+    )
     ax.set(ylim=(0, 53), xlim=(-0.5, 1.5), yticks=[])
     ax.spines["left"].set_visible(False)
     _headline(fig, "Titanic passengers who survived")
@@ -80,15 +82,19 @@ def mongodb(fig: plt.Figure) -> None:
     ax = fig.add_axes((0.05, 0.13, 0.9, 0.82))
     saved = report.load(ROOT / "labs" / "04_mongodb")
     for key, label, color, place in (
-        ("as_measured", "as measured", kz.SERIES[1], (2008.12, 4274)),
-        ("same_mix", "same mix of species", kz.SERIES[0], (2007.35, 4170)),
+        ("as_measured", "as measured", kz.SERIES[1], (2008.27, 4272)),
+        ("same_mix", "same mix of species", kz.SERIES[0], (2007.45, 4166)),
     ):
         means = {int(year): mean for year, mean in saved["mean_mass_by_year"][key].items()}
         ax.plot(list(means), list(means.values()), color=color, marker="o", linewidth=5, markersize=13)
-        text = f"{label}\n{saved['change_from_2007_to_2008'][key]['value']:+.0f} g in 2008"
+        for year, value in means.items():
+            up = (key == "as_measured") == (year > 2007)  # in 2007 the measured mean is the lower one
+            ax.annotate(f"{value:.0f}", (year, value), xytext=(0, 12 if up else -12), textcoords="offset points",
+                        ha="center", va="bottom" if up else "top", color=color, fontsize=15)  # fmt: skip
+        text = f"{label}, g\n{saved['change_between_years'][key]['2007 to 2008']['value']:+.0f} g in 2008"
         ax.text(*place, text, color=color, fontsize=18, fontweight="semibold", linespacing=1.2,
                 va="bottom" if key == "as_measured" else "top")  # fmt: skip
-    ax.set(xlim=(2006.85, 2009.15), ylim=(4105, 4310), yticks=[])
+    ax.set(xlim=(2006.85, 2009.15), ylim=(4095, 4318), yticks=[])
     ax.set_xticks([2007, 2008, 2009], [2007, 2008, 2009], fontsize=17, color=kz.INK)
     ax.spines["left"].set_visible(False)
 
@@ -105,7 +111,14 @@ def comparison(fig: plt.Figure) -> None:
         x, y = i % 2, i // 2
         color = kz.SERIES[0] if count == counts["pandas"] else kz.SERIES[1]
         ax.add_patch(Rectangle((x + 0.02, y + 0.03), 0.96, 0.94, color=color, linewidth=0))
-        ax.text(x + 0.08, y + 0.24, tool, color="white", fontsize=17, va="center_baseline")
+        ax.text(
+            x + 0.08,
+            y + 0.24,
+            "pandas, default types" if tool == "pandas" else tool,
+            color="white",
+            fontsize=17,
+            va="center_baseline",
+        )
         ax.text(x + 0.08, y + 0.66, f"{count}", color="white", fontsize=38, fontweight="semibold", va="center_baseline")
     ax.set(xlim=(0, 2), ylim=(2, 0))
     ax.set_axis_off()
