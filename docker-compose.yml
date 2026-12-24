@@ -1,0 +1,29 @@
+# Two databases for labs 4 and 5: docker compose up -d --wait
+# Other ports: MONGODB_PORT, NEO4J_HTTP_PORT and NEO4J_BOLT_PORT. The Python code reads the same variables.
+# No passwords, so the ports are open only to this computer.
+services:
+  mongodb:
+    image: mongo:8
+    ports:
+      - "127.0.0.1:${MONGODB_PORT:-27017}:27017"
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+
+  neo4j:
+    image: neo4j:2026-community
+    ports:
+      - "127.0.0.1:${NEO4J_HTTP_PORT:-7474}:7474"
+      - "127.0.0.1:${NEO4J_BOLT_PORT:-7687}:7687"
+    environment:
+      NEO4J_AUTH: none
+      NEO4J_server_memory_heap_initial__size: 512m
+      NEO4J_server_memory_heap_max__size: 512m
+      NEO4J_server_memory_pagecache_size: 128m
+    healthcheck:
+      test: ["CMD", "cypher-shell", "RETURN 1"]
+      interval: 5s
+      timeout: 20s
+      retries: 30
