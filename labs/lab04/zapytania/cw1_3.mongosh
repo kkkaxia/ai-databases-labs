@@ -1,9 +1,0 @@
-// Ćwiczenie 1, zadanie 3 – pingwiny z roku 2007 z wyspy Torgersen lub Biscoe
-db.penguins.find(
-  {year: 2007, island: {$in: ["Torgersen", "Biscoe"]}},
-  {species: 1, island: 1, year: 1, _id: 0}
-)
-// liczba takich pingwinów
-db.penguins.countDocuments(
-  {year: 2007, island: {$in: ["Torgersen", "Biscoe"]}}
-)

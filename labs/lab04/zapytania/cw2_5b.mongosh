@@ -1,3 +1,0 @@
-// Ćwiczenie 2, zadanie 5 – sprawdzenie nowej kolekcji
-show collections
-db.srednia_masa_kg.find()

@@ -1,0 +1,10 @@
+{
+  "nodes_after_two_imports": 350,
+  "relations_after_two_imports": 688,
+  "correct_answers": 12,
+  "penguins_on_biscoe": {
+    "Adelie": 44,
+    "Gentoo": 124
+  },
+  "paths_from_gentoo_to_neighbours": 5456
+}

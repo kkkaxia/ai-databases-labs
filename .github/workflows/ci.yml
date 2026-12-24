@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    services:
+      mongodb:
+        image: mongo:8
+        ports:
+          - 27017:27017
+        # without input mongosh and cypher-shell only connect and leave, which is enough to see that the server answers
+        options: --health-cmd mongosh --health-interval 5s --health-timeout 15s --health-retries 30
+      neo4j:
+        image: neo4j:2026-community
+        env:
+          NEO4J_AUTH: none
+          NEO4J_server_memory_heap_max__size: 512m
+          NEO4J_server_memory_pagecache_size: 128m
+        ports:
+          - 7687:7687
+        options: --health-cmd cypher-shell --health-interval 5s --health-timeout 20s --health-retries 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest -q
+      - run: pytest -q --nbmake notebooks

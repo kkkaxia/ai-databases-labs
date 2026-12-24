@@ -1,0 +1,286 @@
+{
+  "questions": 12,
+  "answers_compared": 48,
+  "answers_equal": 48,
+  "wrong": {
+    "pandas": [],
+    "polars": [],
+    "MongoDB": [],
+    "Neo4j": []
+  },
+  "missing_values": {
+    "pandas": {
+      "not_male": 176,
+      "longest": 59.6,
+      "sex_groups": 2,
+      "mean_mass": 4201.7544
+    },
+    "polars": {
+      "not_male": 165,
+      "longest": null,
+      "sex_groups": 3,
+      "mean_mass": 4201.7544
+    },
+    "MongoDB": {
+      "not_male": 176,
+      "longest": 59.6,
+      "sex_groups": 3,
+      "mean_mass": 4201.7544
+    },
+    "Neo4j": {
+      "not_male": 165,
+      "longest": null,
+      "sex_groups": 3,
+      "mean_mass": 4201.7544
+    }
+  },
+  "not_male_in_pandas_by_text_type": {
+    "str": 176,
+    "object": 176,
+    "category": 176,
+    "string": 165
+  },
+  "expected": {
+    "heavy_chinstraps": [
+      [
+        49,
+        3525,
+        4800
+      ]
+    ],
+    "longest_bills": [
+      [
+        "Gentoo",
+        "Biscoe",
+        59.6
+      ],
+      [
+        "Chinstrap",
+        "Dream",
+        58.0
+      ],
+      [
+        "Gentoo",
+        "Biscoe",
+        55.9
+      ],
+      [
+        "Chinstrap",
+        "Dream",
+        55.8
+      ],
+      [
+        "Gentoo",
+        "Biscoe",
+        55.1
+      ],
+      [
+        "Gentoo",
+        "Biscoe",
+        54.3
+      ],
+      [
+        "Chinstrap",
+        "Dream",
+        54.2
+      ],
+      [
+        "Chinstrap",
+        "Dream",
+        53.5
+      ],
+      [
+        "Gentoo",
+        "Biscoe",
+        53.4
+      ],
+      [
+        "Chinstrap",
+        "Dream",
+        52.8
+      ]
+    ],
+    "seen_in_2007": [
+      [
+        "Biscoe",
+        "Adelie",
+        10
+      ],
+      [
+        "Biscoe",
+        "Gentoo",
+        34
+      ],
+      [
+        "Torgersen",
+        "Adelie",
+        20
+      ]
+    ],
+    "unknown_sex": [
+      [
+        "Adelie",
+        "Dream",
+        1
+      ],
+      [
+        "Adelie",
+        "Torgersen",
+        5
+      ],
+      [
+        "Gentoo",
+        "Biscoe",
+        5
+      ]
+    ],
+    "light_ones": [
+      [
+        "Adelie",
+        52
+      ],
+      [
+        "Chinstrap",
+        17
+      ]
+    ],
+    "per_island": [
+      [
+        "Biscoe",
+        168
+      ],
+      [
+        "Dream",
+        124
+      ],
+      [
+        "Torgersen",
+        52
+      ]
+    ],
+    "flippers": [
+      [
+        "Adelie",
+        "female",
+        187.7945,
+        172,
+        202
+      ],
+      [
+        "Adelie",
+        "male",
+        192.411,
+        178,
+        210
+      ],
+      [
+        "Chinstrap",
+        "female",
+        191.7353,
+        178,
+        202
+      ],
+      [
+        "Chinstrap",
+        "male",
+        199.9118,
+        187,
+        212
+      ],
+      [
+        "Gentoo",
+        "female",
+        212.7069,
+        203,
+        222
+      ],
+      [
+        "Gentoo",
+        "male",
+        221.541,
+        208,
+        231
+      ]
+    ],
+    "mass_by_year": [
+      [
+        2007,
+        4124.5413,
+        110,
+        109
+      ],
+      [
+        2008,
+        4266.6667,
+        114,
+        114
+      ],
+      [
+        2009,
+        4210.2941,
+        120,
+        119
+      ]
+    ],
+    "many_adelies": [
+      [
+        "Dream",
+        56
+      ],
+      [
+        "Torgersen",
+        52
+      ]
+    ],
+    "mass_by_species": [
+      [
+        "Adelie",
+        3.7007,
+        151
+      ],
+      [
+        "Chinstrap",
+        3.7331,
+        68
+      ],
+      [
+        "Gentoo",
+        5.076,
+        123
+      ]
+    ],
+    "where_they_live": [
+      [
+        "Adelie",
+        "Biscoe",
+        44
+      ],
+      [
+        "Adelie",
+        "Dream",
+        56
+      ],
+      [
+        "Adelie",
+        "Torgersen",
+        52
+      ],
+      [
+        "Chinstrap",
+        "Dream",
+        68
+      ],
+      [
+        "Gentoo",
+        "Biscoe",
+        124
+      ]
+    ],
+    "neighbours_of_gentoo": [
+      [
+        "Biscoe",
+        "Adelie"
+      ]
+    ]
+  }
+}

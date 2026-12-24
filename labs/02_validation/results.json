@@ -1,0 +1,87 @@
+{
+  "errors_in_the_original_table": 0,
+  "errors_made_in_every_measured_row": {
+    "species in lower case": {
+      "planted": 342,
+      "found": 342,
+      "false_alarms": 0
+    },
+    "species missing": {
+      "planted": 342,
+      "found": 342,
+      "false_alarms": 0
+    },
+    "island misspelt": {
+      "planted": 342,
+      "found": 342,
+      "false_alarms": 0
+    },
+    "bill length and depth swapped": {
+      "planted": 342,
+      "found": 342,
+      "false_alarms": 0
+    },
+    "flipper in centimetres": {
+      "planted": 342,
+      "found": 342,
+      "false_alarms": 0
+    },
+    "mass in kilograms": {
+      "planted": 342,
+      "found": 342,
+      "false_alarms": 0
+    },
+    "mass below zero": {
+      "planted": 342,
+      "found": 342,
+      "false_alarms": 0
+    },
+    "sex not male or female": {
+      "planted": 342,
+      "found": 342,
+      "false_alarms": 0
+    },
+    "year 2070": {
+      "planted": 342,
+      "found": 342,
+      "false_alarms": 0
+    },
+    "one measurement lost": {
+      "planted": 342,
+      "found": 342,
+      "false_alarms": 0
+    },
+    "row repeated": {
+      "planted": 342,
+      "found": 342,
+      "false_alarms": 0
+    },
+    "first two digits of mass swapped": {
+      "planted": 301,
+      "found": 167,
+      "false_alarms": 0
+    },
+    "mass 500 g too high": {
+      "planted": 342,
+      "found": 0,
+      "false_alarms": 0
+    }
+  },
+  "kinds": 13,
+  "kinds_found_in_every_row": 11,
+  "titanic": {
+    "people": 891,
+    "removed_as_repeated": 111,
+    "removed_with_unknown_age": 73,
+    "survived_all": 0.3838,
+    "survived_after_removal": 0.4128,
+    "repeated_again_after_filling_gaps": 5
+  },
+  "titanic_in_the_first_version": {
+    "rows": 892,
+    "rows_left": 779,
+    "survived_before": 0.3845,
+    "survived_after": 0.4121,
+    "repeated_again_after_filling_gaps": 5
+  }
+}

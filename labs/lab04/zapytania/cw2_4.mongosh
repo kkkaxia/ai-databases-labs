@@ -1,7 +1,0 @@
-// Ćwiczenie 2, zadanie 4 – wyspy z więcej niż 50 pingwinami Adelie
-db.penguins.aggregate([
-  {$match: {species: "Adelie"}},
-  {$group: {_id: "$island", count: {$sum: 1}}},
-  {$match: {count: {$gt: 50}}},
-  {$sort: {count: -1}}
-])
