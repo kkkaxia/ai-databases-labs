@@ -1,12 +1,11 @@
-"""A schema for the penguin table, and errors planted on purpose to see which ones it finds."""
+"""A schema for the penguin table, and errors made on purpose to see which ones it finds."""
 
 from __future__ import annotations
 
 from collections import defaultdict
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 
-import numpy as np
 import pandas as pd
 import pandera.pandas as pa
 
@@ -31,16 +30,25 @@ SCHEMA = pa.DataFrameSchema(
 )
 
 
-@dataclass(frozen=True)
-class Planted:
-    row: int
-    kind: str
+@dataclass
+class Count:
+    """How a schema dealt with one kind of error."""
+
+    planted: int = 0
+    found: int = 0
+    false_alarms: int = 0
 
 
 @dataclass(frozen=True)
 class Kind:
     place: str  # the column or the check that should report the error
     spoil: Callable[[Row], Row]
+
+
+def _swapped(mass: int) -> int:
+    """3750 becomes 7350."""
+    digits = str(mass)
+    return int(digits[1] + digits[0] + digits[2:])
 
 
 KINDS = {
@@ -59,25 +67,36 @@ KINDS = {
     "year 2070": Kind("year", lambda r: r | {"year": 2070}),
     "one measurement lost": Kind(COMPLETE, lambda r: r | {"bill_depth_mm": None}),
     "row repeated": Kind("id", lambda r: r),
+    "first two digits of mass swapped": Kind("body_mass_g", lambda r: r | {"body_mass_g": _swapped(r["body_mass_g"])}),
     "mass 500 g too high": Kind("body_mass_g", lambda r: r | {"body_mass_g": r["body_mass_g"] + 500}),
 }
 
 
-def plant(rows: list[Row], each: int, rng: np.random.Generator) -> tuple[pd.DataFrame, list[Planted]]:
-    """Spoil `each` random rows with every kind of error, one error per row. Returns the table and the errors."""
-    table, planted = [dict(row) for row in rows], []
-    complete = [i for i, row in enumerate(rows) if row["body_mass_g"] is not None]
-    chosen = iter(rng.choice(complete, size=each * len(KINDS), replace=False).tolist())
-    for name, kind in KINDS.items():
-        for _ in range(each):
-            row = next(chosen)
-            if name == "row repeated":
-                table.append(dict(table[row]))
-                row = len(table) - 1
-            else:
-                table[row] = kind.spoil(table[row])
-            planted.append(Planted(row, name))
-    return frame(table), planted
+def spoil(rows: list[Row], kind: str, chosen: Iterable[int]) -> tuple[list[Row], set[int]]:
+    """Make one kind of error in the chosen rows. Returns the table and the numbers of the rows that are now wrong."""
+    table, wrong = [dict(row) for row in rows], set()
+    for number in chosen:
+        spoiled = KINDS[kind].spoil(rows[number])
+        if kind == "row repeated":
+            table.append(spoiled)
+            wrong.add(len(table) - 1)
+        elif spoiled != rows[number]:  # swapping the digits of 3300 changes nothing
+            table[number] = spoiled
+            wrong.add(number)
+    return table, wrong
+
+
+def try_every_row(rows: list[Row], kind: str) -> Count:
+    """Make the error in every measured row: first in one half of them, then in the other, the rest stays correct."""
+    measured = [number for number, row in enumerate(rows) if row["body_mass_g"] is not None]
+    count = Count()
+    for half in (measured[::2], measured[1::2]):
+        table, wrong = spoil(rows, kind, half)
+        reported = errors(frame(table))
+        count.planted += len(wrong)
+        count.found += sum(KINDS[kind].place in reported.get(number, ()) for number in wrong)
+        count.false_alarms += len(set(reported) - wrong)
+    return count
 
 
 def frame(rows: list[Row]) -> pd.DataFrame:

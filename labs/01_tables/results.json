@@ -19,6 +19,12 @@
       "mean_mass": 4201.7544
     }
   },
+  "not_male_in_pandas_by_text_type": {
+    "str": 176,
+    "object": 176,
+    "category": 176,
+    "string": 165
+  },
   "bill_length_and_depth": {
     "all": -0.2351,
     "Adelie": 0.3915,

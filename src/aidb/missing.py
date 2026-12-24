@@ -24,6 +24,12 @@ def in_pandas(df: pd.DataFrame) -> dict[str, float | None]:
     }
 
 
+def not_male_by_text_type(df: pd.DataFrame) -> dict[str, int]:
+    """The first expression in pandas again: the answer depends on how the text column is stored."""
+    types = ("str", "object", "category", "string")
+    return {kind: len(df[df.sex.astype(kind) != "male"]) for kind in types}
+
+
 def in_polars(df: pl.DataFrame) -> dict[str, float | None]:
     return {
         "not_male": df.filter(pl.col("sex") != "male").height,

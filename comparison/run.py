@@ -62,7 +62,8 @@ def draw(gaps: dict[str, dict]) -> plt.Figure:
     kz.heading(
         fig,
         "The same words, two different answers",
-        "344 penguins, 11 of unknown sex, 2 never measured. Orange: an answer other than in pandas.",
+        "344 penguins, 11 of unknown sex, 2 never measured. pandas with its default types. "
+        "Orange: an answer other than in pandas.",
         x=ax.get_position().x0,
         y=0.92,
     )
@@ -73,6 +74,7 @@ def main() -> None:
     kz.use()
     expected = plain.answers(penguins.read())
     answers, gaps = collect()
+    text_types = missing.not_male_by_text_type(with_pandas.load(penguins.read()))
     correct = {tool: agreement(expected, answers[tool]) for tool in TOOLS}
     kz.save(draw(gaps), HERE / "figure.png")
     report.save(
@@ -83,6 +85,7 @@ def main() -> None:
             "answers_equal": sum(sum(c.values()) for c in correct.values()),
             "wrong": {tool: [q for q, good in c.items() if not good] for tool, c in correct.items()},
             "missing_values": gaps,
+            "not_male_in_pandas_by_text_type": text_types,
             "expected": {
                 name: answer if QUESTIONS[name].ordered else sorted(answer) for name, answer in expected.items()
             },

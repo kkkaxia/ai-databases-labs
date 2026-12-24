@@ -38,6 +38,20 @@ def search(photos: dict[str, np.ndarray]) -> dict[str, dict[str, int]]:
     return result
 
 
+def nearest_other(photos: dict[str, np.ndarray]) -> dict[str, dict]:
+    """For every photo: similarity to its mirror image, and to the most similar of the other photos."""
+    result = {}
+    for title, photo in photos.items():
+        others = {name: other for name, other in photos.items() if name != title}
+        name = images.nearest(photo, others, images.pixel_cosine)
+        result[title] = {
+            "mirrored": images.pixel_cosine(photo, images.CHANGES["mirrored"][1](photo)),
+            "nearest_other": images.pixel_cosine(photo, others[name]),
+            "name": name,
+        }
+    return result
+
+
 def main() -> None:
     kz.use()
     photos = images.photos()
@@ -64,11 +78,14 @@ def main() -> None:
         y=0.97,
     )
     kz.save(fig, HERE / "figure.png")
+    others = nearest_other(photos)
     report.save(
         HERE,
         {
             "photos": len(photos),
             "similarity_to_the_portrait": to_subject,
+            "mirror_image_and_nearest_other_photo": others,
+            "photos_closer_to_another_photo": sum(o["nearest_other"] > o["mirrored"] for o in others.values()),
             "mean_similarity_after_a_change": similarity_after_changes(photos),
             "searches": {
                 "in place": sum(in_place for in_place, _ in images.CHANGES.values()) * len(photos),

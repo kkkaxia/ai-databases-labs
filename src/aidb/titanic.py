@@ -34,3 +34,24 @@ def read() -> pd.DataFrame:
 def fill_gaps(df: pd.DataFrame) -> pd.DataFrame:
     """Median age and the most common port, as in the first version of the lab."""
     return df.fillna({"age": df.age.median(), "embarked": df.embarked.mode()[0]})
+
+
+def damage(df: pd.DataFrame) -> pd.DataFrame:
+    """The copy used in the first version of the lab: four wrong values and the second row repeated at the end."""
+    dirty = df.copy()
+    dirty.loc[0, "embarked"] = "X"
+    dirty.loc[5, "age"] = 250.0
+    dirty.loc[10, "fare"] = -50.0
+    dirty.loc[15, "sex"] = "unknown"
+    return pd.concat([dirty, dirty.iloc[[1]]], ignore_index=True)
+
+
+def first_cleaning(dirty: pd.DataFrame) -> pd.DataFrame:
+    """What the first version did with that copy, up to drop_duplicates."""
+    known = dirty.assign(
+        sex=dirty.sex.where(dirty.sex != "unknown"),
+        embarked=dirty.embarked.where(dirty.embarked != "X"),
+        age=dirty.age.where(~(dirty.age > 100)),
+        fare=dirty.fare.where(~(dirty.fare < 0)),
+    )
+    return known.dropna(subset="sex").drop_duplicates()

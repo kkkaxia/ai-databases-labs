@@ -4,12 +4,12 @@ import io
 import statistics
 from collections import Counter
 
-import numpy as np
 import pandas as pd
 import pytest
 
-from aidb import grouping, titanic, validation, with_pandas
+from aidb import grouping, missing, titanic, validation, with_pandas
 from aidb.grouping import Group, Mean
+from aidb.penguins import FILE
 
 
 def test_the_file_is_read_with_types_and_gaps(everyone):
@@ -39,18 +39,49 @@ def test_one_planted_error_is_reported_in_its_row_and_place(name, ten):
     spoiled = [*ten, kind.spoil(ten[4])] if name == "row repeated" else [*ten[:4], kind.spoil(ten[4]), *ten[5:]]
     row = 10 if name == "row repeated" else 4
     found = validation.errors(validation.frame(spoiled))
-    if name == "mass 500 g too high":
-        assert found == {}  # 4100 g is possible, no rule can tell
+    if name in ("mass 500 g too high", "first two digits of mass swapped"):
+        assert found == {}  # 3600 g becomes 4100 or 6300 g, which is possible, so no rule can tell
     else:
         assert set(found) == {row}
         assert kind.place in found[row]
 
 
-def test_planting_spoils_as_many_rows_as_it_says(everyone):
-    table, planted = validation.plant(everyone, 2, np.random.default_rng(0))
-    assert Counter(error.kind for error in planted) == dict.fromkeys(validation.KINDS, 2)
-    assert len(table) == len(everyone) + 2
-    assert len({error.row for error in planted}) == len(planted)
+def test_only_changed_rows_count_as_errors(ten):
+    """Masses 3500, 3000 and 4400: swapping the first two digits gives 5300, 300 and again 4400."""
+    table, wrong = validation.spoil(ten, "first two digits of mass swapped", [0, 2, 5])
+    assert [table[number]["body_mass_g"] for number in (0, 2, 5)] == [5300, 300, 4400]
+    assert wrong == {0, 2}
+
+
+def test_swapped_digits_are_found_only_when_the_mass_becomes_impossible(ten):
+    """The nine masses become 5300, 300, 400, 6300, 4400, 5300, 500, 600 and 6400. The fifth one was 4400 before."""
+    count = validation.try_every_row(ten, "first two digits of mass swapped")
+    assert (count.planted, count.found, count.false_alarms) == (8, 4, 0)
+
+
+def test_damaged_titanic_loses_the_planted_row_and_a_real_person():
+    """Rows 3 and 4 are two people who look alike. The second row is repeated by damage()."""
+    people = pd.DataFrame({"sex": ["male", "female"] + ["male"] * 15, "age": [float(a) for a in range(17)]})
+    people = people.assign(fare=1.0, embarked="S")
+    people.loc[4, "age"] = people.loc[3, "age"]
+    damaged = titanic.damage(people)
+    left = titanic.first_cleaning(damaged)
+    assert (len(damaged), len(left)) == (18, 15)  # one row without sex, one repeated on purpose, one person
+    assert 4 not in left.index
+    assert left.age.max() < 100
+
+
+@pytest.mark.parametrize(("kind", "penguins"), [("str", 6), ("object", 6), ("category", 6), ("string", 4)])
+def test_in_pandas_the_text_type_decides_what_is_not_male(kind, penguins, ten):
+    """Four females and two penguins of unknown sex."""
+    assert missing.not_male_by_text_type(with_pandas.load(ten))[kind] == penguins
+
+
+def test_nullable_types_make_pandas_answer_like_polars():
+    table = pd.read_csv(FILE, dtype_backend="numpy_nullable")
+    assert len(table[table.sex != "male"]) == 165
+    default = pd.read_csv(FILE)
+    assert len(default[default.sex != "male"]) == 176
 
 
 def test_gaps_filled_with_a_median_create_repeated_rows():

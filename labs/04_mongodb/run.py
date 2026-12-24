@@ -4,6 +4,7 @@ python labs/04_mongodb/run.py
 """
 
 from dataclasses import asdict, astuple
+from itertools import combinations
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -102,8 +103,12 @@ def main() -> None:
             "documents_after_two_imports": documents,
             "correct_answers": sum(correct.values()),
             "mean_mass_by_year": values,
-            "change_from_2007_to_2008": {
-                key: asdict(grouping.change(found[2007], found[2008])) for key, found in means.items()
+            "change_between_years": {
+                key: {
+                    f"{first} to {second}": asdict(grouping.change(found[first], found[second]))
+                    for first, second in combinations(found, 2)
+                }
+                for key, found in means.items()
             },
             "gentoo_share": gentoo_share,
             "mass_by_species_and_year": [astuple(g) for g in groups],

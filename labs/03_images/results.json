@@ -6,6 +6,44 @@
     "a cat": 0.8026,
     "mirrored": 0.6981
   },
+  "mirror_image_and_nearest_other_photo": {
+    "portrait": {
+      "mirrored": 0.6981,
+      "nearest_other": 0.8026,
+      "name": "cat"
+    },
+    "cat": {
+      "mirrored": 0.9355,
+      "nearest_other": 0.9226,
+      "name": "tissue"
+    },
+    "coffee": {
+      "mirrored": 0.8843,
+      "nearest_other": 0.7921,
+      "name": "cat"
+    },
+    "rocket": {
+      "mirrored": 0.9231,
+      "nearest_other": 0.863,
+      "name": "tissue"
+    },
+    "galaxies": {
+      "mirrored": 0.4007,
+      "nearest_other": 0.5716,
+      "name": "tissue"
+    },
+    "tissue": {
+      "mirrored": 0.9188,
+      "nearest_other": 0.9226,
+      "name": "cat"
+    },
+    "retina": {
+      "mirrored": 0.9809,
+      "nearest_other": 0.781,
+      "name": "cat"
+    }
+  },
+  "photos_closer_to_another_photo": 3,
   "mean_similarity_after_a_change": {
     "noise": {
       "pixel cosine": 0.962,

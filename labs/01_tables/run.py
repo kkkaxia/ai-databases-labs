@@ -59,6 +59,7 @@ def main() -> None:
                 "polars": sum(agreement(expected, with_polars.answers(polars_table)).values()),
             },
             "missing_values": {"pandas": missing.in_pandas(pandas_table), "polars": missing.in_polars(polars_table)},
+            "not_male_in_pandas_by_text_type": missing.not_male_by_text_type(pandas_table),
             "bill_length_and_depth": {"all": overall}
             | {species: correlation(group, X, Y) for species, group in pandas_table.groupby("species")},
         },
