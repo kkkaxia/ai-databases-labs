@@ -1,9 +1,0 @@
-// Ćwiczenie 1, zadanie 5 – masa ciała od 3000 do 3500 g (włącznie), rosnąco
-db.penguins.find(
-  {body_mass_g: {$gte: 3000, $lte: 3500}},
-  {species: 1, sex: 1, body_mass_g: 1, _id: 0}
-).sort({body_mass_g: 1})
-// liczba takich dokumentów
-db.penguins.countDocuments(
-  {body_mass_g: {$gte: 3000, $lte: 3500}}
-)

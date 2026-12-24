@@ -1,8 +1,0 @@
-// Ćwiczenie 2, zadanie 3 – średnia masa ciała według roku obserwacji
-db.penguins.aggregate([
-  {$group: {_id: "$year",
-            avg_mass: {$avg: "$body_mass_g"},
-            count: {$sum: 1}}},
-  {$project: {avg_mass: {$round: ["$avg_mass", 2]}, count: 1}},
-  {$sort: {_id: 1}}
-])
