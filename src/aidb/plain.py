@@ -9,7 +9,7 @@ from aidb.questions import QUESTIONS, Answer
 
 
 def answers(rows: list[Row]) -> dict[str, Answer]:
-    return {name: globals()[name](rows) for name in QUESTIONS}
+    return {name: ANSWERS[name](rows) for name in QUESTIONS}
 
 
 def heavy_chinstraps(rows: list[Row]) -> Answer:
@@ -87,3 +87,19 @@ def _values(rows: list[Row], keys: tuple[str, ...], column: str) -> dict[tuple, 
         if r[column] is not None:
             groups[tuple(r[k] for k in keys)].append(r[column])
     return groups
+
+
+ANSWERS = {
+    "heavy_chinstraps": heavy_chinstraps,
+    "longest_bills": longest_bills,
+    "seen_in_2007": seen_in_2007,
+    "unknown_sex": unknown_sex,
+    "light_ones": light_ones,
+    "per_island": per_island,
+    "flippers": flippers,
+    "mass_by_year": mass_by_year,
+    "many_adelies": many_adelies,
+    "mass_by_species": mass_by_species,
+    "where_they_live": where_they_live,
+    "neighbours_of_gentoo": neighbours_of_gentoo,
+}

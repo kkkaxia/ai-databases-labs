@@ -15,7 +15,7 @@ def load(rows: list[Row]) -> pl.DataFrame:
 
 
 def answers(df: pl.DataFrame) -> dict[str, Answer]:
-    return {name: globals()[name](df).select(QUESTIONS[name].columns).rows() for name in QUESTIONS}
+    return {name: ANSWERS[name](df).select(QUESTIONS[name].columns).rows() for name in QUESTIONS}
 
 
 def heavy_chinstraps(df: pl.DataFrame) -> pl.DataFrame:
@@ -80,3 +80,19 @@ def neighbours_of_gentoo(df: pl.DataFrame) -> pl.DataFrame:
 
 def _count(df: pl.DataFrame, *columns: str) -> pl.DataFrame:
     return df.group_by(columns).agg(count=pl.len())
+
+
+ANSWERS = {
+    "heavy_chinstraps": heavy_chinstraps,
+    "longest_bills": longest_bills,
+    "seen_in_2007": seen_in_2007,
+    "unknown_sex": unknown_sex,
+    "light_ones": light_ones,
+    "per_island": per_island,
+    "flippers": flippers,
+    "mass_by_year": mass_by_year,
+    "many_adelies": many_adelies,
+    "mass_by_species": mass_by_species,
+    "where_they_live": where_they_live,
+    "neighbours_of_gentoo": neighbours_of_gentoo,
+}

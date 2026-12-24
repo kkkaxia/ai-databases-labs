@@ -13,7 +13,7 @@ def load(rows: list[Row]) -> pd.DataFrame:
 
 
 def answers(df: pd.DataFrame) -> dict[str, Answer]:
-    return {name: _tuples(globals()[name](df)[list(QUESTIONS[name].columns)]) for name in QUESTIONS}
+    return {name: _tuples(ANSWERS[name](df)[list(QUESTIONS[name].columns)]) for name in QUESTIONS}
 
 
 def _tuples(table: pd.DataFrame) -> Answer:
@@ -82,3 +82,19 @@ def neighbours_of_gentoo(df: pd.DataFrame) -> pd.DataFrame:
 
 def _count(df: pd.DataFrame, *columns: str) -> pd.DataFrame:
     return df.groupby(list(columns)).size().rename("count").reset_index()
+
+
+ANSWERS = {
+    "heavy_chinstraps": heavy_chinstraps,
+    "longest_bills": longest_bills,
+    "seen_in_2007": seen_in_2007,
+    "unknown_sex": unknown_sex,
+    "light_ones": light_ones,
+    "per_island": per_island,
+    "flippers": flippers,
+    "mass_by_year": mass_by_year,
+    "many_adelies": many_adelies,
+    "mass_by_species": mass_by_species,
+    "where_they_live": where_they_live,
+    "neighbours_of_gentoo": neighbours_of_gentoo,
+}
