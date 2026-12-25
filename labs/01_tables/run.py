@@ -6,11 +6,10 @@ python labs/01_tables/run.py
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-import numpy as np
 
 from aidb import missing, penguins, plain, report, with_pandas, with_polars
 from aidb import style as kz
-from aidb.grouping import correlation
+from aidb.grouping import correlation, trend
 from aidb.questions import agreement
 
 HERE = Path(__file__).parent
@@ -22,9 +21,9 @@ def draw(df, overall: float) -> plt.Figure:
     fig, ax = plt.subplots(figsize=(10, 5.8))
     for color, (species, group) in zip(kz.SERIES, df.dropna(subset=[X]).groupby("species"), strict=False):
         ax.scatter(group[X], group[Y], s=26, color=color, alpha=0.55, linewidth=0)
-        _line(ax, group, color, 2.6)
+        ax.plot(*trend(group, X, Y), color=color, linewidth=2.6)
         ax.text(*LABELS[species], f"{species}  {correlation(group, X, Y):+.2f}", color=color, fontweight="semibold")
-    _line(ax, df.dropna(subset=[X]), kz.INK, 1.8, linestyle=(0, (5, 3)))
+    ax.plot(*trend(df, X, Y), color=kz.INK, linewidth=1.8, linestyle=(0, (5, 3)))
     ax.text(54.6, 15, f"all together  {overall:+.2f}", color=kz.INK, fontweight="semibold")
     ax.set(xlabel="bill length, mm", ylabel="bill depth, mm", xlim=(31.5, 61), ylim=(12.7, 22.2))
     kz.title(
@@ -33,12 +32,6 @@ def draw(df, overall: float) -> plt.Figure:
         "342 measured penguins. Together the correlation is negative: Gentoos have long and shallow bills.",
     )
     return fig
-
-
-def _line(ax, group, color: str, width: float, **options) -> None:
-    slope, start = np.polyfit(group[X], group[Y], 1)
-    ends = np.array([group[X].min(), group[X].max()])
-    ax.plot(ends, start + slope * ends, color=color, linewidth=width, **options)
 
 
 def main() -> None:

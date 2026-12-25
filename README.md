@@ -19,7 +19,7 @@ Python. The tools stop agreeing when a question does not say what to do with mis
 
 <table>
 <tr>
-<td width="50%"><a href="labs/01_tables/README.md"><img src="docs/cards/01_tables.jpg" alt="Bill length and depth of three species with a rising line for each species and a falling line for all together" width="100%"></a><br><b><a href="labs/01_tables/README.md">1. Tables in pandas and polars</a></b><br>Bill length and depth: correlation -0.24 for all penguins, from +0.39 to +0.65 within a species.</td>
+<td width="50%"><a href="labs/01_tables/README.md"><img src="docs/penguins.gif" alt="Animation of bill length and depth of 342 penguins. One line for all of them falls, correlation -0.24. Then the points get the colours of the species and every line rises: Adelie +0.39, Chinstrap +0.65, Gentoo +0.64" width="100%"></a><br><b><a href="labs/01_tables/README.md">1. Tables in pandas and polars</a></b><br>Bill length and depth: correlation -0.24 for all penguins, from +0.39 to +0.65 within a species.</td>
 <td width="50%"><a href="labs/02_validation/README.md"><img src="docs/cards/02_validation.jpg" alt="Two bars: 38.4% of 891 people survived, 41.3% of the 780 left after drop_duplicates" width="100%"></a><br><b><a href="labs/02_validation/README.md">2. Cleaning and validation</a></b><br>A schema finds 11 of 13 kinds of errors in whichever row they are, swapped digits of the mass in 167 of 301 rows, and 500 g too much never.</td>
 </tr>
 <tr>
@@ -65,7 +65,7 @@ Python 3.11 or newer, and Docker for labs 4, 5 and the comparison.
 ```bash
 git clone https://github.com/kkkaxia/ai-databases-labs.git
 cd ai-databases-labs
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+python3 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 python labs/01_tables/run.py
 

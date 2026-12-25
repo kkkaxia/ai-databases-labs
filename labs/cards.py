@@ -2,22 +2,21 @@
 
 python labs/cards.py
 
+The picture of lab 1 is the animation docs/penguins.gif, drawn by labs/01_tables/animate.py.
 The numbers come from the saved results, so no database has to run.
 """
 
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-import numpy as np
 from matplotlib.patches import Rectangle
 
-from aidb import graph_picture, images, penguins, report, with_pandas
+from aidb import graph_picture, images, penguins, report
 from aidb import style as kz
 
 ROOT = Path(__file__).parents[1]
 OUT = ROOT / "docs" / "cards"
 SIZE = (6, 4)  # 900x600 at 150 dpi
-X, Y = "bill_length_mm", "bill_depth_mm"
 
 
 def card(name: str, draw) -> None:
@@ -25,27 +24,6 @@ def card(name: str, draw) -> None:
     draw(fig)
     fig.savefig(OUT / f"{name}.jpg", dpi=150, pil_kwargs={"quality": 92})
     plt.close(fig)
-
-
-def tables(fig: plt.Figure) -> None:
-    ax = fig.add_axes((0.04, 0.05, 0.92, 0.9))
-    table = with_pandas.load(penguins.read()).dropna(subset=[X])
-    correlations = report.load(ROOT / "labs" / "01_tables")["bill_length_and_depth"]
-    places = {"Adelie": (33, 21.9), "Chinstrap": (50.2, 21.9), "Gentoo": (52.5, 13.3)}
-    for color, (species, group) in zip(kz.SERIES, table.groupby("species"), strict=False):
-        ax.scatter(group[X], group[Y], s=26, color=color, alpha=0.35, linewidth=0)
-        _line(ax, group, color=color, linewidth=4)
-        ax.text(*places[species], f"{correlations[species]:+.2f}", color=color, fontsize=25, fontweight="semibold")
-    _line(ax, table, color=kz.INK, linewidth=2.5, linestyle=(0, (5, 3)))
-    ax.text(32, 13.3, f"all: {correlations['all']:+.2f}", fontsize=25, fontweight="semibold")
-    ax.set(xlim=(31, 61), ylim=(12.6, 23.2))
-    ax.set_axis_off()
-
-
-def _line(ax, group, **options) -> None:
-    slope, start = np.polyfit(group[X], group[Y], 1)
-    ends = np.array([group[X].min(), group[X].max()])
-    ax.plot(ends, start + slope * ends, **options)
 
 
 def validation(fig: plt.Figure) -> None:
@@ -144,7 +122,6 @@ def banner_graph() -> None:
 def main() -> None:
     kz.use()
     OUT.mkdir(parents=True, exist_ok=True)
-    card("01_tables", tables)
     card("02_validation", validation)
     card("03_images", pictures)
     card("04_mongodb", mongodb)
