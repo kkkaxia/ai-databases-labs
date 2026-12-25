@@ -68,7 +68,7 @@ Potrzebny jest Python 3.11 lub nowszy, a do laboratoriów 4 i 5 oraz porównania
 ```bash
 git clone https://github.com/kkkaxia/ai-databases-labs.git
 cd ai-databases-labs
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+python3 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 python labs/01_tables/run.py
 

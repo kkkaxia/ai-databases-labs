@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aidb"
-version = "1.0.0"
+version = "1.0.1"
 description = "Twelve questions about 344 penguins in pandas, polars, MongoDB and Neo4j, checked against plain Python"
 readme = "README.md"
 license = "MIT"

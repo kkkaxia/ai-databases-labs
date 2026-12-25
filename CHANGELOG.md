@@ -2,6 +2,19 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [1.0.1] - 2026-12-25
+
+### Added
+
+- `docs/penguins.gif`: bill length and depth of 342 penguins, first with one falling line, then with a rising line for each species. It takes
+  the place of the card of lab 1 in both READMEs and is also on the page of the lab. `python labs/01_tables/animate.py` draws it without a
+  database.
+- Tests that compare the animation and its descriptions with `results.json` and check that no label covers a point.
+
+### Fixed
+
+- README: `python3 -m venv .venv` instead of `python -m venv .venv`. A clean macOS has no `python` command until the environment is active.
+
 ## [1.0.0] - 2026-12-24
 
 ### Changed

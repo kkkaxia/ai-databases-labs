@@ -65,7 +65,7 @@ Python 3.11 or newer, and Docker for labs 4, 5 and the comparison.
 ```bash
 git clone https://github.com/kkkaxia/ai-databases-labs.git
 cd ai-databases-labs
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+python3 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 python labs/01_tables/run.py
 
