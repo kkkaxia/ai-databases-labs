@@ -17,6 +17,7 @@ dependencies = [
   "opencv-python-headless>=4.10",
   "pandas>=2.3",
   "pandera[pandas]>=0.26",
+  "pillow>=10",
   "polars>=1.30",
   "pymongo>=4.13",
   "scikit-image>=0.25",
