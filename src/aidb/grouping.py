@@ -1,4 +1,4 @@
-"""Two calculations that show what happens when groups of different kinds are mixed."""
+"""Calculations that show what happens when groups of different kinds are mixed."""
 
 from __future__ import annotations
 
@@ -15,6 +15,14 @@ def correlation(df: pd.DataFrame, x: str, y: str) -> float:
     known = df[[x, y]].dropna().to_numpy(float)
     a, b = (known - known.mean(axis=0)).T
     return float(a @ b / np.sqrt((a @ a) * (b @ b)))
+
+
+def trend(df: pd.DataFrame, x: str, y: str) -> tuple[np.ndarray, np.ndarray]:
+    """Both ends of the least squares line, from the smallest x to the largest."""
+    known = df[[x, y]].dropna()
+    slope, start = np.polyfit(known[x], known[y], 1)
+    ends = np.array([known[x].min(), known[x].max()])
+    return ends, start + slope * ends
 
 
 @dataclass(frozen=True)
