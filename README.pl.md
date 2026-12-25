@@ -21,7 +21,7 @@ Opisy laboratoriów są po angielsku.
 
 <table>
 <tr>
-<td width="50%"><a href="labs/01_tables/README.md"><img src="docs/cards/01_tables.jpg" alt="Długość i wysokość dzioba trzech gatunków, dla każdego linia rosnąca, dla wszystkich razem malejąca" width="100%"></a><br><b><a href="labs/01_tables/README.md">1. Tabele w pandas i polars</a></b><br>Długość i wysokość dzioba: korelacja -0,24 dla wszystkich pingwinów, a w obrębie gatunku od +0,39 do +0,65.</td>
+<td width="50%"><a href="labs/01_tables/README.md"><img src="docs/penguins.gif" alt="Animacja: długość i wysokość dzioba 342 pingwinów. Wspólna linia opada, korelacja wynosi -0,24. Potem punkty dostają kolory gatunków i każda linia rośnie: Adelie +0,39, Chinstrap +0,65, Gentoo +0,64" width="100%"></a><br><b><a href="labs/01_tables/README.md">1. Tabele w pandas i polars</a></b><br>Długość i wysokość dzioba: korelacja -0,24 dla wszystkich pingwinów, a w obrębie gatunku od +0,39 do +0,65.</td>
 <td width="50%"><a href="labs/02_validation/README.md"><img src="docs/cards/02_validation.jpg" alt="Dwa słupki: przeżyło 38,4% z 891 osób i 41,3% z 780 osób, które zostały po drop_duplicates" width="100%"></a><br><b><a href="labs/02_validation/README.md">2. Czyszczenie i walidacja</a></b><br>Schemat znajduje 11 z 13 rodzajów błędów niezależnie od wiersza, zamienione cyfry masy w 167 z 301 wierszy, a masy zawyżonej o 500 g nigdy.</td>
 </tr>
 <tr>
